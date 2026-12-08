@@ -39,6 +39,9 @@ In this lab,you will compare three 5-second UDP iperf3 tests. You will learn how
     - delivery: **[Submission Lab 5](Lab5.md)**
     - [ ] Peer review : [Vote the Top3](https://docs.google.com/forms/d/e/1FAIpQLSfpKvx7YearQIE6tBgbepTxCc5qGPC8sktOcpu58qNb8HB_iA/viewform)
 
+- **LAB6: NTN Initial Access and RRC Connection Setup**
+    - delivery: **[Submission Lab 6](Lab6.md)**
+
 
 
 
