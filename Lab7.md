@@ -389,6 +389,8 @@ cmake --build build --target xapp_hw -j"$(nproc)"
 
 Submit **one** screenshot of the xApp output containing all four items below.
 Highlight each one.
+![](Pasted%20image%2020261210133110.png)
+*Hello World xApp logs*
 
 | Required item in the screenshot | Points |
 |---|---:|
@@ -400,17 +402,19 @@ Highlight each one.
 Record:
 
 ```text
-Connected E2 nodes = ______
-nb_id reported by the xApp = ______
-Supported RAN Function IDs = ______
+Connected E2 nodes = 1
+nb_id reported by the xApp = 3584
+Supported RAN Function IDs = 2, 3, 142, 143, 144, 145, 146, 148
 ```
 
 Briefly answer below the screenshot:
 
 1. Does the xApp `nb_id` match the RIC Node ID from Task 1? Which three places
    does this one configured value now appear in?
+> Yes, both values are 3584. The same identifier appears in the gNB configuration (0xe00), the RIC log (Node ID 3584), and the xApp log (nb_id = 3584).
 2. The xApp connects to the RIC, not to the gNB. Why? Name the interface at
    each end.
+> The RIC manages communication with the gNB and provides xApps with access to connected E2 nodes. The xApp communicates with the RIC through the E42 interface, while the RIC communicates with the gNB through the E2 interface.
 
 Scoring: screenshot with four items, 12 points; two explanations, 3 points.
 
@@ -453,9 +457,12 @@ echo "$UE_IP"
 ```
 
 ```text
-External DN IP = ______
-UE IP = ______
+External DN IP = 192.168.70.135
+UE IP = 10.0.0.2
 ```
+
+![](Pasted%20image%2020261210133643.png)
+*Traffic generator preparation*
 
 > **Both variables exist only in the terminal that set them.** The `iperf3`
 > commands in Section 8.3 must run in that **same terminal** (Terminal E). If
@@ -497,6 +504,12 @@ cd ~/openairinterface5g
 grep -n 'SUBSCRIPTION' lab7-artifacts/xapp-kpm.log
 grep -n -A 10 'UE ID type' lab7-artifacts/xapp-kpm.log | less
 ```
+
+![](Pasted%20image%2020261210135357.png)
+*grep SUBSCRIPTION*
+
+![](Pasted%20image%2020261210135417.png)
+*grep UE ID type*
 
 > Run this section once. If something goes wrong and you need to repeat it,
 > **redo 8.2 and 8.3 together**, not just the xApp, or the three conditions
@@ -649,14 +662,14 @@ of that event is legitimate evidence in this lab.
 
 ## 12. Total
 
-| Task | Points |
-|---|---:|
-| Task 1: E2 Setup and gNB identity | 25 |
-| Task 2: E42 Setup and E2 node discovery | 15 |
-| Task 3: KPM subscription and indication | 20 |
-| Task 4: Idle, DL and UL comparison | 25 |
-| Task 5: Full procedure and its boundary | 15 |
-| **Total** | **100** |
+| Task                                    |  Points |
+| --------------------------------------- | ------: |
+| Task 1: E2 Setup and gNB identity       |      25 |
+| Task 2: E42 Setup and E2 node discovery |      15 |
+| Task 3: KPM subscription and indication |      20 |
+| Task 4: Idle, DL and UL comparison      |      25 |
+| Task 5: Full procedure and its boundary |      15 |
+| **Total**                               | **100** |
 
 ## 13. Clean Up
 
