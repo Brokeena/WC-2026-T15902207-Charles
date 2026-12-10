@@ -389,7 +389,7 @@ cmake --build build --target xapp_hw -j"$(nproc)"
 
 Submit **one** screenshot of the xApp output containing all four items below.
 Highlight each one.
-![](Pasted%20image%2020261210133110.png)
+![](lab7-files/Pasted%20image%2020261210133110.png)
 *Hello World xApp logs*
 
 | Required item in the screenshot | Points |
@@ -461,7 +461,7 @@ External DN IP = 192.168.70.135
 UE IP = 10.0.0.2
 ```
 
-![](Pasted%20image%2020261210133643.png)
+![](lab7-files/Pasted%20image%2020261210133643.png)
 *Traffic generator preparation*
 
 > **Both variables exist only in the terminal that set them.** The `iperf3`
@@ -505,10 +505,10 @@ grep -n 'SUBSCRIPTION' lab7-artifacts/xapp-kpm.log
 grep -n -A 10 'UE ID type' lab7-artifacts/xapp-kpm.log | less
 ```
 
-![](Pasted%20image%2020261210135357.png)
+![](lab7-files/Pasted%20image%2020261210135357.png)
 *grep SUBSCRIPTION*
 
-![](Pasted%20image%2020261210135417.png)
+![](lab7-files/Pasted%20image%2020261210135417.png)
 *grep UE ID type*
 
 > Run this section once. If something goes wrong and you need to repeat it,
