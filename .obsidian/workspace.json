@@ -1,0 +1,222 @@
+{
+  "main": {
+    "id": "27c05406247fe3f6",
+    "type": "split",
+    "children": [
+      {
+        "id": "a9ecfd8826e6aa32",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e7cb59bc10058362",
+            "type": "leaf",
+            "state": {
+              "type": "empty",
+              "state": {},
+              "icon": "lucide-file",
+              "title": "New tab"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "18cb1e9ddda4468e",
+    "type": "split",
+    "children": [
+      {
+        "id": "3d397e0c6ec964cd",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "61534efb41bf3ce2",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "70972dd0b76fceaf",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "ecc4e5dc6ecd6a1d",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 252.95172119140625
+  },
+  "right": {
+    "id": "3930fc5ee0a265c5",
+    "type": "split",
+    "children": [
+      {
+        "id": "d21caaafc9683a04",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8a26074f585c91d4",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Lab2.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "09468ff382568fec",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Lab2.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "70bccac4f54387be",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "dbdcff8d31334df5",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "c91c18c68eee9d05",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Lab2.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "61534efb41bf3ce2",
+  "lastOpenFiles": [
+    "Lab7.md",
+    "lab7-files/IMG_6116.jpeg",
+    "lab7-files/IMG_6116.jpeg",
+    "lab7-files/xapp-kpm-failed.log",
+    "lab7-files/xapp-kpm.log",
+    "lab7-files/xapp-hw.log",
+    "lab7-files/ue.log",
+    "lab7-files/ric.log",
+    "lab7-files/iperf3-ul.log",
+    "lab7-files/iperf3-dl.log",
+    "lab7-files/gnb.log",
+    "Untitled.md",
+    "Untitled 1.md",
+    "lab7-files/Screenshot From 2026-12-10 14-36-00.png",
+    "lab7-files/Pasted image 20261210131803.png",
+    "lab7-files/Pasted image 20261210144855.png",
+    "lab7-files/Pasted image 20261210144308.png",
+    "file:/home/brkn/Downloads/LocalSend/instagram-books.md",
+    "lab7-files/Pasted image 20261210144247.png",
+    "lab7-files/Pasted image 20261210144031.png",
+    "lab7-files/Pasted image 20261210143959.png",
+    "lab7-files/Pasted image 20261210143808.png",
+    "Lab6.md",
+    "lab7-files",
+    "lab6-files/Lab6-NTN.raw",
+    "Lab5.md",
+    "README.md",
+    "Lab4.md",
+    "Lab3.md",
+    "file:/home/brkn/Downloads/OAI v2.4.0 5G SA Classroom Guide(1).md",
+    "Lab2.md",
+    "Lab0.md"
+  ]
+}
