@@ -529,11 +529,17 @@ Find lines equivalent to:
 [xApp]: SUBSCRIPTION RESPONSE rx
 ```
 
+![](lab7-files/Pasted%20image%2020261210142107.png)
+*Subscription evidence logs*
+
+![](lab7-files/Pasted%20image%2020261210142807.png)
+*Service Model ID = 2*
+
 Record:
 
 ```text
-RAN_FUNC_ID used = ______
-Which Service Model is that ID? = ______
+RAN_FUNC_ID used = 2
+Which Service Model is that ID? = ORAN-E2SM-KPM
 ```
 
 Submit one screenshot containing both lines. Seeing more than one
@@ -543,17 +549,22 @@ report style.
 Briefly answer: in Task 1 the RIC accepted this RAN Function during E2 Setup.
 What does the subscription here add that E2 Setup did not already prove?
 
+> E2 Setup confirms that the gNB supports the KPM Service Model. The subscription confirms that the xApp has requested periodic KPM measurements and that this request has been accepted.
+
 Scoring: screenshot, 4 points; two fields, 2 points; explanation, 4 points.
 
 ### Step 2: KPM Indication evidence — 10 points
 
 Find one **UE-level** report containing:
 
+![](lab7-files/Pasted%20image%2020261210143141.png)
+*Message 22*
+
 ```text
-KPM ind_msg ...
-UE ID type = ...
-DRB.UEThpDl = ...
-DRB.UEThpUl = ...
+KPM ind_msg 22
+UE ID type = gNB
+DRB.UEThpDl = 85,914.88 kbps
+DRB.UEThpUl = 610.18 kbps
 ```
 
 The xApp also prints long reports beginning with `CARR.PDSCHMCSDist[...]`.
@@ -565,7 +576,10 @@ Briefly answer:
 
 1. What does the arrival of a KPM Indication prove that a Subscription
    Response alone does not?
+> The Subscription Response confirms that the measurement request was accepted, while the KPM Indication proves that actual KPI measurements are successfully delivered from the gNB to the xApp through the RIC.
 2. Which two KPI values did you pick, and what does each measure?
+> - DRB.UEThpDl = 85,914.88 kbps: measures the UE's downlink throughput.
+> - DRB.UEThpUl = 610.18 kbps: measures the UE's uplink throughput.
 
 Scoring: screenshot, 4 points; two explanations, 6 points.
 
@@ -576,13 +590,16 @@ subscription and the reporting period are identical across them.
 
 ### Step 1: The three-condition table — 10 points
 
+![](lab7-files/Screenshot%20From%202026-12-10%2014-36-00.png)
+*Idle*
+
 Select one representative UE-level report per condition and complete:
 
-| Condition | `DRB.UEThpDl` | `DRB.UEThpUl` | `RRU.PrbTotDl` | `RRU.PrbTotUl` | Report number |
-|---|---:|---:|---:|---:|---:|
-| Idle | | | | | |
-| DL (`-R`) | | | | | |
-| UL (no `-R`) | | | | | |
+| Condition    | `DRB.UEThpDl` | `DRB.UEThpUl` | `RRU.PrbTotDl` | `RRU.PrbTotUl` | Report number |
+| ------------ | ------------: | ------------: | -------------: | -------------: | ------------: |
+| Idle         |             0 |             0 |              0 |              0 |            11 |
+| DL (`-R`)    |      85914.88 |        610.18 |             38 |              7 |            22 |
+| UL (no `-R`) |        841.93 |      59272.78 |              1 |             70 |            77 |
 
 Scoring: completed table with three conditions, 7 points; report numbers
 identified, 3 points.
@@ -593,11 +610,22 @@ Submit one screenshot of a UE-level KPM report taken during the DL run, plus
 the matching iperf3 summary. Briefly explain which values show that the
 direction is downlink.
 
+![](lab7-files/Pasted%20image%2020261210143959.png)
+![](lab7-files/Pasted%20image%2020261210144247.png)
+*Downlink evidence*
+
+> The downlink throughput is 85,914.88 kbps, compared to 610.18 kbps in the uplink. Downlink PRB usage is also higher (38% compared to 7%), confirming that the traffic is predominantly downlink.
 ### Step 3: Uplink evidence — 6 points
 
 Submit one screenshot of a UE-level KPM report taken during the UL run, plus
 the matching iperf3 summary. Briefly explain which values show that the
 direction is uplink.
+
+![](lab7-files/Pasted%20image%2020261210144031.png)
+![](lab7-files/Pasted%20image%2020261210144308.png)
+*Uplink heavy*
+
+> The uplink throughput is 59,272.78 kbps, compared to 841.93 kbps in the downlink. Uplink PRB usage reaches 70%, while downlink PRB usage is only 1%, confirming that the traffic is predominantly uplink.
 
 ### Step 4: Comparison — 3 points
 
@@ -612,6 +640,8 @@ Two results are expected and are not errors:
 
 Do not expect the KPM throughput and the iperf3 throughput to be numerically
 equal. They are measured at different layers over different time windows.
+
+> During the idle condition, all four KPIs are zero. During downlink traffic, DRB.UEThpDl and RRU.PrbTotDl increase significantly. During uplink traffic, DRB.UEThpUl and RRU.PrbTotUl increase significantly. The uplink throughput is lower than the downlink throughput, which is consistent with the asymmetric TDD configuration.
 
 ## 11. Task 5: Assemble the Procedure and Find Its Boundary — 15 points
 
@@ -635,6 +665,9 @@ Include these messages in the correct order and direction:
 
 Label every message with your own evidence: a log file and a line number.
 You may draw by hand or use Mermaid, draw.io, or another tool.
+![](lab7-files/IMG_6116.jpeg)
+
+*MSC diagram*
 
 Scoring: correct order, 3 points; correct directions and endpoints, 2 points;
 evidence labelled on every message, 2 points.
@@ -643,12 +676,12 @@ evidence labelled on every message, 2 points.
 
 Complete this table. Every row needs a specific log line as evidence.
 
-| Claim | True in this lab? | Your evidence |
-|---|---|---|
-| The gNB supports the KPM Service Model | | |
-| The RIC knows this gNB exists | | |
-| An xApp receives KPM measurements from this gNB | | |
-| An xApp changed the gNB scheduler | | |
+| Claim                                           | True in this lab? | Your evidence                                                                                           |
+| ----------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------- |
+| The gNB supports the KPM Service Model          | Yes               | ric.log:L17, RAN Function ID 2 accepted.                                                                |
+| The RIC knows this gNB exists                   | Yes               | ric.log:L16, Node ID 3584 discovered.                                                                   |
+| An xApp receives KPM measurements from this gNB | Yes               | xapp-kpm.log:L261–270, KPM report 22.                                                                   |
+| An xApp changed the gNB scheduler               | No                | xapp-kpm.log:L26–28, shows a KPM subscription, and no RIC Control Request appears in the searched logs. |
 
 ### Step 3: The message that never appeared — 3 points
 
@@ -656,10 +689,13 @@ On your MSC from Step 1, mark the position where a **RIC Control Request**
 would appear if an xApp were controlling the gNB. Use a dashed arrow or a note
 to show that it did not occur in your run.
 
+![](lab7-files/Pasted%20image%2020261210144855.png)
+
 Briefly answer: which log line proves that KPM data reached the xApp, and which
 **absent** event proves that no RAN control took place? Explain why the absence
 of that event is legitimate evidence in this lab.
 
+> Line 261 of xapp-kpm.log proves that KPM measurements reached the xApp. The absence of a RIC Control Request indicates that no RAN control action took place. This is legitimate evidence because E2SM-KPM is a measurement-only Service Model, allowing the xApp to monitor the gNB without modifying its scheduler.
 ## 12. Total
 
 | Task                                    |  Points |
