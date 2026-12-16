@@ -45,7 +45,5 @@ In this lab,you will compare three 5-second UDP iperf3 tests. You will learn how
 - **LAB7: O-RAN Near-RT RIC and xApp**
     - delivery: **[Submission Lab 7](Lab7.md)**
 
-
-
-
-
+- **LAB8: Channel Models and KPM Observation**
+    - delivery: **[Submission Lab 8](Lab8.md)**
