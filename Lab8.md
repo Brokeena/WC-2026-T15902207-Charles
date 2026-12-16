@@ -350,13 +350,21 @@ two seconds at either end. Also find the SINR for that period in the UE log:
 grep 'SINR' lab8-artifacts/ue.log | tail -1
 ```
 
+![](lab8-files/Pasted%20image%2020261216095226.png)
+*SINR value*
+
+> Note: the base ue.log was not displaying the SINR, I had to enable debug mode on the UE to see it
+
+![](lab8-files/Pasted%20image%2020261216095602.png)
+*KPM xApp – Report 30*
+
 Record:
 
 ```text
-SINR in the UE log = ______ dB
-Peak DRB.UEThpDl received by KPM during this period = ______
-Corresponding RRU.PrbTotDl = ______
-Corresponding DRB.RlcSduDelayDl = ______
+SINR in the UE log = 46.3 dB
+Peak DRB.UEThpDl received by KPM during this period = 45368.36 [kbps]
+Corresponding RRU.PrbTotDl = 51 [%]
+Corresponding DRB.RlcSduDelayDl = 10178.44 [μs]
 ```
 
 Submit two screenshots: the selected KPM report and the SINR line in the UE log.
@@ -364,6 +372,8 @@ Submit two screenshots: the selected KPM report and the SINR line in the UE log.
 Short answer: What channel quality would you expect from this SINR value? Is
 that expectation consistent with the throughput and PRB utilization reported
 by KPM?
+
+> The measured SINR of 46.3 dB indicates excellent channel quality, with the useful signal power being much higher than the noise and interference power. This is consistent with the measured downlink throughput of 45368.36 kbps while using only 51% of the available PRBs, indicating efficient use of radio resources.
 
 Grading: Four fields, 6 points; two screenshots, 6 points; short answer, 8 points.
 
@@ -411,13 +421,21 @@ data from Task 2.
 Use the same method as Task 2: select one report from the stable period and
 check the corresponding SINR in the UE log. Complete the table:
 
-| Metric | Good channel (Task 2) | Bad channel |
-|---|---|---|
-| `noise_power_dB` set via telnet | -60 | -5 |
-| SINR in the UE log | | |
-| Peak `DRB.UEThpDl` | | |
-| `RRU.PrbTotDl` | | |
-| `DRB.RlcSduDelayDl` | | |
+![](lab8-files/Pasted%20image%2020261216101022.png)
+*SINR value*
+
+> Note: the base ue.log was not displaying the SINR, I had to enable debug mode on the UE to see it
+
+![](lab8-files/Pasted%20image%2020261216101158.png)
+*KPM xApp – Report 19*
+
+| Metric                          | Good channel (Task 2) | Bad channel   |
+| ------------------------------- | --------------------- | ------------- |
+| `noise_power_dB` set via telnet | -60                   | -5            |
+| SINR in the UE log              | 46.3 dB               | 9.5 dB        |
+| Peak `DRB.UEThpDl`              | 45368.36 kbps         | 20212.87 kbps |
+| `RRU.PrbTotDl`                  | 51%                   | 63%           |
+| `DRB.RlcSduDelayDl`             | 10178.44 us           | 438340.48 us  |
 
 Submit a screenshot of a bad-channel KPM report and a screenshot of the
 bad-channel SINR in the UE log.
@@ -434,17 +452,27 @@ Find the **last complete set** of `CARR.PDSCHMCSDist` entries in each log, from
 `BinZ=0` through `BinZ=28`. `BinX` is fixed and can be ignored:
 
 ```bash
-grep "PDSCHMCSDist" lab8-artifacts/xapp-kpm-good.log | tail -29
-grep "PDSCHMCSDist" lab8-artifacts/xapp-kpm-bad.log | tail -29
+grep "PdcpSduVolumeDL" lab8-artifacts/xapp-kpm-good.log | tail -29
+grep "PdcpSduVolumeDL" lab8-artifacts/xapp-kpm-bad.log | tail -29
 ```
+
+![](lab8-files/Pasted%20image%2020261216103223.png)
+*PdcpSduVolumeDL*
+
+> Note: PDSCHMCSDist is name differently (asked the TA)
+
+![](lab8-files/Pasted%20image%2020261216104009.png)
+*MCS logs*
+
+> Note: The OAI v2.4.0 version used in this experiment did not expose the CARR.PDSCHMCSDist metric through the KPM xApp. Therefore, I reconstructed the MCS distribution from the UE PHY debug logs by extracting the MCS index from each DLSCH Decoded entry and counting its occurrences for both channel conditions.
 
 Record:
 
 ```text
-Good channel: bin with the largest count (BinZ) = ______, approximate count = ______
-Bad channel: bin with the largest count (BinZ) = ______, approximate count = ______
+Good channel: bin with the largest count (BinZ) = 28, approximate count = 4185
+Bad channel: bin with the largest count (BinZ) = 11, approximate count = 1890
 In the bad-channel log, which bins have counts at least ten times those of the same bins in the good-channel log?
-List the bin numbers: ______
+List the bin numbers: 7,10,11
 ```
 
 Submit one screenshot highlighting the same low-MCS bin, or neighboring
@@ -453,6 +481,8 @@ low-MCS bins, in both the good-channel and bad-channel results.
 Short answer: Did the bin with the largest count change under bad channel
 conditions? If it did not, what does that mean? Where should you look for the
 actual evidence of channel degradation?
+
+> Yes, the dominant MCS bin shifted from 28 to 11 in the reconstructed histogram. If it had remained unchanged, it could be because cumulative counters retain previous transmissions. The actual evidence of channel degradation is the significant increase in lower MCS counts, particularly in bins 7, 10 and 11, indicating the use of more robust modulation and coding schemes.
 
 Grading: Comparison table, 14 points (2 points for each of the five bad-channel
 metric values, plus 4 points for the correct overall trend); MCS distribution
@@ -464,9 +494,9 @@ Using the peak `DRB.UEThpDl` and corresponding `RRU.PrbTotDl` recorded in Tasks 
 and 3, calculate the average data rate carried per 1% PRB utilization:
 
 ```text
-Good channel: DRB.UEThpDl ÷ RRU.PrbTotDl = ______ kbps per 1% PRB utilization
-Bad channel: DRB.UEThpDl ÷ RRU.PrbTotDl = ______ kbps per 1% PRB utilization
-Ratio (good ÷ bad) ≈ ______ times
+Good channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 889.58 kbps per 1% PRB utilization
+Bad channel: DRB.UEThpDl ÷ RRU.PrbTotDl = 320.84 kbps per 1% PRB utilization
+Ratio (good ÷ bad) ≈ 2.77 times
 ```
 
 Short answers:
@@ -474,10 +504,13 @@ Short answers:
 1. What incorrect conclusion might someone draw by looking only at
    `RRU.PrbTotDl`, given that the good-channel and bad-channel values are
    actually very close?
+> Someone might conclude that both channels have similar performance, or that the bad channel achieves higher throughput because it uses more PRBs (63% compared to 51%). However, PRB utilization does not indicate how efficiently the resources are used.
 2. Which field or fields contain the evidence that distinguishes the two
    channel conditions?
+> The SINR, DRB.UEThpDl, DRB.RlcSduDelayDl and MCS distribution provide evidence of channel degradation. The bad channel uses more resources while achieving lower throughput and higher delay.
 3. Which conclusion from Lab 7 is being demonstrated again here in a different
    situation?
+> Lab 7 demonstrated that higher PRB utilization does not necessarily mean higher throughput: uplink used 70% of PRBs but achieved lower throughput than downlink, which used 38%. Lab 8 demonstrates the same principle under different channel conditions. Throughput depends not only on resource allocation but also on how efficiently those resources are used. Therefore, PRB utilization and throughput must be analyzed together.
 
 Grading: Three calculation fields, 6 points; the three short answers are worth
 5, 4, and 5 points respectively, for a total of 14 points.
@@ -487,15 +520,17 @@ Grading: Three calculation fields, 6 points; the three short answers are worth
 Complete the table. Each row requires one line of concrete evidence, such as a
 log entry, a numerical value, or command output.
 
-| Statement | Supported by this experiment? | Your evidence |
-|---|---|---|
-| Increasing `noise_power_dB` degrades the quality of the downlink signal received by the UE | | |
-| This experiment proves that a weaker signal in the real world will always cause exactly the same proportional drop in throughput | | |
-| `RRU.PrbTotDl` alone can determine whether channel quality is good or bad | | |
-| This AWGN channel model simulates real-world multipath fading | | |
+| Statement                                                                                                                        | Supported by this experiment? | Your evidence                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------- | ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Increasing `noise_power_dB` degrades the quality of the downlink signal received by the UE                                       | Yes                           | Increasing noise from -60 to -5 dB reduced SINR from 46.3 to 9.5 dB.                                                 |
+| This experiment proves that a weaker signal in the real world will always cause exactly the same proportional drop in throughput | No                            | Only two noise conditions were tested in a simulated AWGN channel. Real-world conditions involve additional factors. |
+| `RRU.PrbTotDl` alone can determine whether channel quality is good or bad                                                        | No                            | PRB utilization increased from 51% to 63%, while throughput decreased from 45368.36 to 20212.87 kbps.                |
+| This AWGN channel model simulates real-world multipath fading                                                                    | No                            | The configured channel type is AWGN, which adds Gaussian noise rather than simulating multipath fading.              |
 
 Short answer: Besides `noise_power_dB`, which parameter names appear in the
 help text for `channelmod modify`? Why were they not used in this experiment?
+
+> Other channel parameters include the Ricean factor, angle of arrival, maximum Doppler, path loss, channel offset and forgetting factor. They were kept unchanged to isolate the impact of noise on SINR, throughput and radio resource efficiency.
 
 Grading: Four rows at 3 points each, 12 points total; short answer, 3 points.
 
